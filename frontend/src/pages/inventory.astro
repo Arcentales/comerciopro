@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import InventoryTable from "../components/inventory/InventoryTable";
+---
+
+<Layout title="Control de Inventario">
+  <header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+    <div>
+      <h1 class="text-h1 font-h1 text-on-surface mb-xs">Control de Inventario</h1>
+      <p class="text-body-md font-body-md text-on-surface-variant">Gestiona y supervisa tus productos en tiempo real.</p>
+    </div>
+    <button class="flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-button text-button hover:bg-surface-tint active:scale-95 transition-all shadow-sm">
+      <span class="material-symbols-outlined text-lg">add</span>
+      Añadir Nuevo Producto
+    </button>
+  </header>
+
+  <!-- Metrics Overview -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+    <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+      <div class="flex justify-between items-start mb-sm">
+        <span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">package_2</span>
+        <span class="text-secondary font-bold text-xs bg-secondary-container/30 px-2 py-1 rounded-full uppercase tracking-tighter">+12%</span>
+      </div>
+      <h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-wider mb-xs">Total Productos</h3>
+      <p class="text-2xl font-black text-on-surface">1,248</p>
+    </div>
+    <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+      <div class="flex justify-between items-start mb-sm">
+        <span class="material-symbols-outlined text-error p-2 bg-error-container rounded-lg">warning</span>
+        <span class="text-error font-bold text-xs bg-error-container/30 px-2 py-1 rounded-full uppercase tracking-tighter">Alerta</span>
+      </div>
+      <h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-wider mb-xs">Stock Bajo</h3>
+      <p class="text-2xl font-black text-on-surface">24</p>
+    </div>
+    <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+      <div class="flex justify-between items-start mb-sm">
+        <span class="material-symbols-outlined text-secondary p-2 bg-secondary-fixed-dim rounded-lg">payments</span>
+        <span class="text-secondary font-bold text-xs bg-secondary-container/30 px-2 py-1 rounded-full uppercase tracking-tighter">Actual</span>
+      </div>
+      <h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-wider mb-xs">Valor Inventario</h3>
+      <p class="text-2xl font-black text-on-surface">$42,500.00</p>
+    </div>
+  </div>
+
+  <InventoryTable client:load />
+</Layout>

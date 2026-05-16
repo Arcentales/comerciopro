@@ -1,0 +1,148 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Panel de Control">
+  <div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
+    <div>
+      <h1 class="text-h1 font-h1 text-on-surface">Panel de Control</h1>
+      <p class="text-body-md font-body-md text-on-surface-variant">Bienvenido de nuevo, revisa el estado de tu negocio hoy.</p>
+    </div>
+    <div class="flex gap-sm">
+      <a href="/inventory" class="flex items-center gap-sm bg-white border border-outline-variant text-primary px-lg py-sm rounded-lg hover:bg-surface-container-low transition-all font-button text-button active:scale-95 shadow-sm">
+        <span class="material-symbols-outlined">add_box</span>
+        Agregar Producto
+      </a>
+      <a href="/pos" class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-lg hover:opacity-90 transition-all font-button text-button active:scale-95 shadow-md">
+        <span class="material-symbols-outlined">point_of_sale</span>
+        Nueva Venta
+      </a>
+    </div>
+  </div>
+
+  <!-- Bento Grid Layout -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+    <!-- Sales Summary Metric -->
+    <div class="md:col-span-4 bg-white rounded-xl border border-outline-variant p-lg shadow-sm">
+      <div class="flex justify-between items-start mb-md">
+        <span class="p-sm bg-blue-50 text-primary rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined">payments</span>
+        </span>
+        <div class="flex items-center gap-xs text-secondary text-xs font-bold bg-secondary-container/20 px-2 py-1 rounded-full">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+          +12.5%
+        </div>
+      </div>
+      <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Ventas del Día</h3>
+      <div class="mt-xs">
+        <span class="text-4xl font-black text-on-surface">$1,240.00</span>
+      </div>
+      <div class="mt-md pt-md border-t border-gray-100">
+        <p class="text-sm text-on-surface-variant">24 transacciones realizadas</p>
+      </div>
+    </div>
+
+    <!-- Weekly Mini Chart -->
+    <div class="md:col-span-8 bg-white rounded-xl border border-outline-variant p-lg shadow-sm">
+      <div class="flex justify-between items-center mb-lg">
+        <h3 class="text-xl font-bold text-on-surface">Ventas Semanales</h3>
+        <select class="text-sm border-none bg-surface-container-low rounded-lg py-1 px-4 focus:ring-0 outline-none">
+          <option>Últimos 7 días</option>
+          <option>Último mes</option>
+        </select>
+      </div>
+      <div class="h-32 flex items-end justify-between gap-2 px-2">
+        <div class="w-full bg-surface-container-high rounded-t-lg h-[40%] transition-all hover:bg-primary/40 relative group cursor-pointer">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Lun: $450</div>
+        </div>
+        <div class="w-full bg-surface-container-high rounded-t-lg h-[65%] transition-all hover:bg-primary/40 relative group cursor-pointer"></div>
+        <div class="w-full bg-surface-container-high rounded-t-lg h-[50%] transition-all hover:bg-primary/40 relative group cursor-pointer"></div>
+        <div class="w-full bg-primary rounded-t-lg h-[85%] transition-all relative group cursor-pointer">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded whitespace-nowrap">Hoy: $1,240</div>
+        </div>
+        <div class="w-full bg-surface-container-high rounded-t-lg h-[45%] transition-all hover:bg-primary/40 relative group cursor-pointer"></div>
+        <div class="w-full bg-surface-container-high rounded-t-lg h-[70%] transition-all hover:bg-primary/40 relative group cursor-pointer"></div>
+        <div class="w-full bg-surface-container-high rounded-t-lg h-[60%] transition-all hover:bg-primary/40 relative group cursor-pointer"></div>
+      </div>
+      <div class="flex justify-between mt-sm px-2 text-xs font-bold text-on-surface-variant uppercase">
+        <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+    </div>
+
+    <!-- Low Stock Alarms -->
+    <div class="md:col-span-7 bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+      <div class="p-lg border-b border-outline-variant flex justify-between items-center bg-gray-50/50">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+          <h3 class="text-xl font-bold text-on-surface">Alertas de Stock Bajo</h3>
+        </div>
+        <a href="/inventory" class="text-primary font-bold hover:underline text-sm">Ver Inventario</a>
+      </div>
+      <div class="divide-y divide-outline-variant">
+        <!-- Product Item -->
+        <div class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-surface-variant">coffee</span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-on-surface leading-tight">Café Premium 500g</p>
+              <p class="text-xs text-on-surface-variant">SKU: CP-1029</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-error font-bold">2 unidades</p>
+            <p class="text-[10px] font-bold text-on-surface-variant uppercase">Mín: 10</p>
+          </div>
+        </div>
+        <!-- Product Item -->
+        <div class="p-md flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-surface-variant">kitchen</span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-on-surface leading-tight">Aceite de Oliva 1L</p>
+              <p class="text-xs text-on-surface-variant">SKU: AO-5521</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-error font-bold">5 unidades</p>
+            <p class="text-[10px] font-bold text-on-surface-variant uppercase">Mín: 15</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions Card -->
+    <div class="md:col-span-5 flex flex-col gap-lg">
+      <div class="bg-primary-container text-on-primary-container p-lg rounded-xl shadow-sm relative overflow-hidden group h-full flex flex-col">
+        <div class="relative z-10">
+          <h3 class="text-xl font-bold mb-sm text-white">Acciones Rápidas</h3>
+          <p class="text-sm mb-lg text-white/80">Optimiza tu tiempo gestionando las tareas más comunes.</p>
+          <div class="grid grid-cols-2 gap-md">
+            <button class="flex flex-col items-center justify-center p-md bg-white/10 hover:bg-white/20 rounded-xl transition-all border border-white/10 active:scale-95 text-white">
+              <span class="material-symbols-outlined text-2xl mb-xs">add_shopping_cart</span>
+              <span class="text-xs font-bold uppercase tracking-wider">Cobrar</span>
+            </button>
+            <button class="flex flex-col items-center justify-center p-md bg-white/10 hover:bg-white/20 rounded-xl transition-all border border-white/10 active:scale-95 text-white">
+              <span class="material-symbols-outlined text-2xl mb-xs">barcode_scanner</span>
+              <span class="text-xs font-bold uppercase tracking-wider">Escanear</span>
+            </button>
+            <button class="flex flex-col items-center justify-center p-md bg-white/10 hover:bg-white/20 rounded-xl transition-all border border-white/10 active:scale-95 text-white">
+              <span class="material-symbols-outlined text-2xl mb-xs">receipt_long</span>
+              <span class="text-xs font-bold uppercase tracking-wider">Tickets</span>
+            </button>
+            <button class="flex flex-col items-center justify-center p-md bg-white/10 hover:bg-white/20 rounded-xl transition-all border border-white/10 active:scale-95 text-white">
+              <span class="material-symbols-outlined text-2xl mb-xs">group_add</span>
+              <span class="text-xs font-bold uppercase tracking-wider">Cliente</span>
+            </button>
+          </div>
+        </div>
+        <div class="absolute top-0 right-0 p-lg opacity-10 scale-150 pointer-events-none">
+          <span class="material-symbols-outlined text-[120px] text-white">bolt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

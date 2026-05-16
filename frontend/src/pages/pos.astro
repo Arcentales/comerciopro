@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+import POSInterface from "../components/pos/POSInterface";
+---
+
+<Layout title="Punto de Venta">
+  <header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h1 class="text-h1 font-h1 text-on-surface">Punto de Venta</h1>
+      <p class="text-body-md font-body-md text-on-surface-variant">Registra una nueva venta de forma rápida.</p>
+    </div>
+    <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl shadow-sm border border-outline-variant">
+      <span class="material-symbols-outlined text-secondary">calendar_today</span>
+      <span class="text-xs font-bold text-on-surface uppercase tracking-widest">
+        {new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
+      </span>
+    </div>
+  </header>
+
+  <POSInterface client:load />
+</Layout>

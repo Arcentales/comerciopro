@@ -1,0 +1,140 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const monthlyData = [
+  { month: "Octubre 2023", sales: 32450.00, expenses: 11200.00, profit: 21250.00, trend: "trending_up" },
+  { month: "Septiembre 2023", sales: 28900.00, expenses: 10450.00, profit: 18450.00, trend: "trending_up" },
+  { month: "Agosto 2023", sales: 24100.00, expenses: 8100.00, profit: 16000.00, trend: "trending_flat" },
+  { month: "Julio 2023", sales: 22300.00, expenses: 7300.00, profit: 15000.00, trend: "trending_down" },
+  { month: "Junio 2023", sales: 19800.00, expenses: 7800.00, profit: 12000.00, trend: "trending_up" },
+];
+---
+
+<Layout title="Reportes de Ganancias">
+  <header class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+    <div>
+      <h1 class="text-h1 font-h1 text-on-surface">Reportes de Ganancias</h1>
+      <p class="text-body-md text-on-surface-variant">Análisis detallado del rendimiento financiero de tu negocio.</p>
+    </div>
+    <div class="flex items-center gap-sm bg-surface-container-low p-xs rounded-xl border border-outline-variant">
+      <button class="px-md py-sm bg-white shadow-sm text-primary font-bold text-sm rounded-lg transition-all">Año actual</button>
+      <button class="px-md py-sm text-on-surface-variant font-bold text-sm rounded-lg hover:bg-surface-container transition-all">Mes actual</button>
+      <button class="p-sm text-on-surface-variant hover:bg-surface-container rounded-lg transition-all flex items-center">
+        <span class="material-symbols-outlined">calendar_month</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Metrics Bento Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xl">
+    <div class="md:col-span-1 bg-white p-lg rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between h-full">
+      <div>
+        <p class="text-[10px] font-bold text-on-surface-variant uppercase mb-sm tracking-wider">Ganancia Total (12m)</p>
+        <h2 class="text-2xl font-black text-on-surface">$142,500.00</h2>
+      </div>
+      <div class="flex items-center text-secondary mt-md">
+        <span class="material-symbols-outlined text-sm mr-1" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+        <span class="text-xs font-bold">+12.4% vs año anterior</span>
+      </div>
+    </div>
+
+    <div class="md:col-span-1 bg-white p-lg rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between h-full">
+      <div>
+        <p class="text-[10px] font-bold text-on-surface-variant uppercase mb-sm tracking-wider">Margen Promedio</p>
+        <h2 class="text-2xl font-black text-on-surface">34.2%</h2>
+      </div>
+      <div class="flex items-center text-secondary mt-md">
+        <span class="material-symbols-outlined text-sm mr-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        <span class="text-xs font-bold">Dentro del objetivo</span>
+      </div>
+    </div>
+
+    <!-- Large Chart Section -->
+    <div class="md:col-span-2 md:row-span-2 bg-white p-lg rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+      <div class="flex justify-between items-start mb-lg">
+        <div>
+          <h3 class="text-lg font-bold text-on-surface">Tendencia de Ganancias</h3>
+          <p class="text-xs text-on-surface-variant">Evolución mensual consolidada</p>
+        </div>
+        <span class="material-symbols-outlined text-outline cursor-pointer">more_vert</span>
+      </div>
+      <div class="flex-1 w-full flex items-end gap-1.5 pt-10 min-h-[200px]">
+        {[40, 55, 45, 70, 65, 85, 60, 75, 95, 100, 80, 88].map((h, i) => (
+          <div 
+            class={`flex-1 rounded-t-lg transition-all group relative cursor-pointer ${i === 9 ? 'bg-primary' : 'bg-surface-container-highest hover:bg-primary/40'}`}
+            style={`height: ${h}%`}
+          >
+            <div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded whitespace-nowrap z-20">
+              ${(h * 200).toLocaleString()}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="flex justify-between mt-sm text-on-surface-variant text-[9px] font-bold uppercase tracking-tighter">
+        <span>ENE</span><span>FEB</span><span>MAR</span><span>ABR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AGO</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DIC</span>
+      </div>
+    </div>
+
+    <div class="bg-white p-lg rounded-xl border border-gray-200 shadow-sm">
+      <p class="text-[10px] font-bold text-on-surface-variant uppercase mb-sm tracking-wider">Gasto más alto</p>
+      <h2 class="text-lg font-bold text-error leading-tight">Alquiler ($4,200)</h2>
+      <p class="text-[10px] text-on-surface-variant mt-1 font-bold">FIJO MENSUAL</p>
+    </div>
+
+    <div class="bg-white p-lg rounded-xl border border-gray-200 shadow-sm">
+      <p class="text-[10px] font-bold text-on-surface-variant uppercase mb-sm tracking-wider">Producto Estrella</p>
+      <h2 class="text-lg font-bold text-secondary leading-tight">Kit Pro Gamer</h2>
+      <p class="text-[10px] text-on-surface-variant mt-1 font-bold uppercase">142 VENDIDOS</p>
+    </div>
+  </div>
+
+  <!-- Detailed Table -->
+  <section class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    <div class="px-lg py-md border-b border-gray-100 flex justify-between items-center">
+      <h3 class="text-lg font-bold text-on-surface">Desglose Mensual</h3>
+      <button class="flex items-center gap-1 text-primary font-bold text-sm px-3 py-2 rounded-lg hover:bg-surface-container transition-all">
+        <span class="material-symbols-outlined text-sm">download</span>
+        Exportar CSV
+      </button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th class="px-lg py-md text-xs font-bold text-on-surface-variant uppercase tracking-wider">Mes</th>
+            <th class="px-lg py-md text-xs font-bold text-on-surface-variant uppercase tracking-wider">Total Ventas</th>
+            <th class="px-lg py-md text-xs font-bold text-on-surface-variant uppercase tracking-wider">Gastos</th>
+            <th class="px-lg py-md text-xs font-bold text-on-surface-variant uppercase tracking-wider">Ganancia Neta</th>
+            <th class="px-lg py-md text-xs font-bold text-on-surface-variant uppercase tracking-wider text-right">Tendencia</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {monthlyData.map((data) => (
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-lg py-md text-sm font-bold text-on-surface">{data.month}</td>
+              <td class="px-lg py-md text-sm text-on-surface">${data.sales.toLocaleString()}</td>
+              <td class="px-lg py-md text-sm text-error font-medium">${data.expenses.toLocaleString()}</td>
+              <td class="px-lg py-md text-sm font-black text-secondary">${data.profit.toLocaleString()}</td>
+              <td class="px-lg py-md text-right">
+                <span class={`material-symbols-outlined ${data.trend === 'trending_up' ? 'text-secondary' : data.trend === 'trending_down' ? 'text-error' : 'text-gray-400'}`} style="font-variation-settings: 'FILL' 1;">
+                  {data.trend}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="px-lg py-md bg-gray-50 border-t border-gray-100 flex justify-between items-center text-xs font-medium text-on-surface-variant">
+      <span>Mostrando los últimos 5 meses</span>
+      <div class="flex gap-2">
+        <button class="p-1 rounded border border-outline-variant hover:bg-white disabled:opacity-50" disabled>
+          <span class="material-symbols-outlined text-sm">chevron_left</span>
+        </button>
+        <button class="p-1 rounded border border-outline-variant hover:bg-white">
+          <span class="material-symbols-outlined text-sm">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</Layout>
