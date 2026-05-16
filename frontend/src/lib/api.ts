@@ -36,7 +36,7 @@ export interface DashboardStats {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = localStorage.getItem("auth_token");
+  const token = localStorage.getItem("token");
   const response = await fetch(`${API_URL}${path}`, {
     ...init,
     headers: {
@@ -56,7 +56,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export const api = {
   // Auth
-  login: (credentials: any) => request<any>("/api/auth/login", { method: "POST", body: JSON.stringify(credentials) }),
+  login: (email: string, password: string) => request<any>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   register: (data: any) => request<any>("/api/auth/register", { method: "POST", body: JSON.stringify(data) }),
 
   // Dashboard

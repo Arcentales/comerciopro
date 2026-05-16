@@ -13,14 +13,8 @@ export default function InventoryTable() {
     try {
       const data = await api.getProducts();
       setProducts(data);
-    } catch {
-      // Mock data if API fails
-      setProducts([
-        { id: 1, name: 'MacBook Pro 14"', sku: 'PROD-8821', category: 'Electrónica', price: 1999, stock: 12, minStock: 5 },
-        { id: 2, name: 'AirPods Max Space Gray', sku: 'PROD-9902', category: 'Audio', price: 549, stock: 3, minStock: 5 },
-        { id: 3, name: 'iPhone 15 Pro', sku: 'PROD-1022', category: 'Móviles', price: 999, stock: 45, minStock: 10 },
-        { id: 4, name: 'Apple Watch Series 9', sku: 'PROD-4431', category: 'Accesorios', price: 399, stock: 0, minStock: 5 },
-      ]);
+    } catch (error) {
+      console.error("Error fetching products:", error);
     }
   };
 

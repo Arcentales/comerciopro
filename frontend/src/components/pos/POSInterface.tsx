@@ -14,13 +14,8 @@ export default function POSInterface() {
     try {
       const data = await api.getProducts();
       setProducts(data);
-    } catch {
-      // Mock data
-      setProducts([
-        { id: 1, name: 'Cámara Digital Alpha X500', sku: 'CAM-500-BK', category: 'Cámaras', price: 1200, stock: 10, minStock: 2 },
-        { id: 2, name: 'Trípode Profesional ProGrip', sku: 'TRI-PRO-SL', category: 'Accesorios', price: 85, stock: 15, minStock: 5 },
-        { id: 3, name: 'Memoria SD 128GB Ultra', sku: 'MEM-128-SD', category: 'Accesorios', price: 45, stock: 50, minStock: 10 },
-      ]);
+    } catch (error) {
+      console.error("Error fetching products:", error);
     }
   };
 

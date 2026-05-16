@@ -87,5 +87,25 @@ const menuItems = [
         <slot />
       </main>
     </div>
+
+    <script>
+      const token = localStorage.getItem("token");
+      const isLoginPage = window.location.pathname.startsWith("/login");
+      
+      if (!token && !isLoginPage) {
+        window.location.href = "/login";
+      }
+
+      // Logout logic
+      const logoutBtn = document.querySelector('button:has(span:contains("logout"))') || 
+                       document.querySelector('button:contains("Cerrar Sesión")');
+      
+      const realLogoutBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Cerrar Sesión'));
+
+      realLogoutBtn?.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = '/login';
+      });
+    </script>
   </body>
 </html>
